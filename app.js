@@ -166,7 +166,7 @@ const app = {
       return;
     }
 
-   if (this.tab === 'sport') {
+    if (this.tab === 'sport') {
       const badge = (label, val) => {
         if (!val) return '';
         const v = String(val).toLowerCase();
@@ -195,7 +195,9 @@ const app = {
           ${s.notes ? `<p class="text-sm text-slate-300 mt-3 leading-relaxed">${s.notes}</p>` : ''}
         </div>`).join('')}</div>`;
       return;
-     // Onglet Perso : notes classiques + sous-dossier "Orientation"
+    }
+
+    // Onglet Perso : notes classiques + sous-dossier "Orientation"
     const badgeCat = (cat) => {
       const c = String(cat || '').toLowerCase();
       if (c.includes('priorit')) return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
@@ -378,22 +380,9 @@ const app = {
         all[id] = getUpdated();
         localStorage.setItem('orientation_edits', JSON.stringify(all));
         modal.remove();
-        this.render();
+        app.render();
       };
     };
-  }
-};
-    }
-
-    container.innerHTML = `<div class="grid sm:grid-cols-2 gap-4">${items.map(p => `
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
-          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">${p.categorie || 'Note'}</span>
-          <span>${p.date || ''}</span>
-        </div>
-        <h3 class="font-semibold text-base mt-1">${p.titre || 'Sans titre'}</h3>
-        <p class="text-sm text-slate-300 mt-2 leading-relaxed">${p.texte || ''}</p>
-      </div>`).join('')}</div>`;
   }
 };
 
