@@ -166,16 +166,33 @@ const app = {
       return;
     }
 
-    if (this.tab === 'sport') {
-      container.innerHTML = `<div class="grid sm:grid-cols-2 gap-4">${items.map(s => `
+   if (this.tab === 'sport') {
+      const badge = (label, val) => {
+        if (!val) return '';
+        const v = String(val).toLowerCase();
+        const style =
+          v === 'ok' || v === 'oui'
+            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+            : v === 'partiel' || v === 'moyen'
+              ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+              : 'bg-slate-800 text-slate-400 border-slate-700';
+        return `<span class="text-xs px-2 py-0.5 rounded-full border ${style}">${label} : ${val}</span>`;
+      };
+
+      container.innerHTML = `<div class="grid gap-4">${items.map(s => `
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-          <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${s.discipline || 'Sport'}</span>
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${s.discipline || 'Bilan hebdo'}</span>
             <span>${s.date || ''}</span>
           </div>
-          <h3 class="font-semibold text-base mt-1">${s.support || s.titre || 'Séance'}</h3>
-          <p class="text-sm text-slate-300 mt-1">${s.duree_min ? s.duree_min + ' min' : ''} ${s.tss_ou_charge ? '• ' + s.tss_ou_charge + ' TSS' : ''}</p>
-          ${s.notes ? `<p class="text-xs text-slate-400 mt-2">${s.notes}</p>` : ''}
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-semibold text-base">${s.support || s.titre || 'Semaine'}</h3>
+            <div class="flex items-center gap-1.5">
+              ${badge('PPG', s.ppg)}
+              ${badge('Krav', s.krav)}
+            </div>
+          </div>
+          ${s.notes ? `<p class="text-sm text-slate-300 mt-3 leading-relaxed">${s.notes}</p>` : ''}
         </div>`).join('')}</div>`;
       return;
     }
