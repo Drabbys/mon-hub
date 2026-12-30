@@ -1,0 +1,16 @@
+{
+  "type": "perso",
+  "dossier": "orientation",
+  "id": "perso-but-gmp",
+  "categorie": "Sécurité",
+  "titre": "BUT GMP (Génie Mécanique et Productique)",
+  "voie": "B.U.T. (passerelle cycle ingénieur ou insertion)",
+  "ville": "Évreux / Rouen / Cergy",
+  "admission": "Dossier Parcoursup",
+  "statut_shn": "À vérifier",
+  "date": "2026-12-30",
+  "texte": "Filet de sécurité très solide : pratique, atelier, passerelles possibles vers l'école d'ingénieur à Bac +3.",
+  "liens": [
+    { "label": "ONISEP — BUT GMP", "url": "https://www.onisep.fr" }
+  ]
+}
