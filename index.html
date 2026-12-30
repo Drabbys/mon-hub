@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Hub — Lycée, Sport & Perso</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-sky-500/30">
+
+  <!-- Barre du haut -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span class="font-semibold tracking-tight text-lg">Mon Hub</span>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 hidden sm:inline">Lycée → INSA</span>
+      </div>
+
+      <!-- Onglets principaux -->
+      <nav class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <button onclick="app.setTab('cours')" id="tab-cours" class="px-3 py-1.5 rounded-lg text-sm font-medium transition">Cours</button>
+        <button onclick="app.setTab('sport')" id="tab-sport" class="px-3 py-1.5 rounded-lg text-sm font-medium transition">Sport</button>
+        <button onclick="app.setTab('perso')" id="tab-perso" class="px-3 py-1.5 rounded-lg text-sm font-medium transition">Perso</button>
+      </nav>
+
+      <!-- Actions discrètes -->
+      <div class="flex items-center gap-2">
+        <button onclick="app.openImport()" class="px-3 py-1.5 rounded-lg text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold transition">+ Importer</button>
+        <button onclick="app.exportLocal()" title="Exporter mes ajouts locaux" class="px-2.5 py-1.5 rounded-lg text-sm bg-slate-800 hover:bg-slate-700 border border-slate-700">⬇</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Recherche -->
+    <div class="mb-6">
+      <input id="search-input" oninput="app.render()" type="text" placeholder="Rechercher un chapitre, une notion, une séance KICKR, une note..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 focus:border-sky-500 focus:outline-none text-sm placeholder:text-slate-500" />
+    </div>
+
+    <!-- Zone d'affichage dynamique -->
+    <div id="app-content"></div>
+  </main>
+
+  <!-- Modale d'importation (discrète, ouverte au clic sur + Importer) -->
+  <div id="import-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-semibold text-lg">Importer une boîte de données</h2>
+        <button onclick="app.closeImport()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-400 mb-3">Colle le bloc JSON généré (cours, sport ou perso). Il sera ajouté immédiatement dans ton navigateur sans rien effacer.</p>
+      <textarea id="import-textarea" rows="10" placeholder='{ "type": "cours", "id": "...", ... }' class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-200 focus:border-sky-500 focus:outline-none"></textarea>
+      <p id="import-error" class="text-xs text-rose-400 mt-2 hidden"></p>
+      <div class="mt-4 flex justify-end gap-2">
+        <button onclick="app.closeImport()" class="px-4 py-2 rounded-xl text-sm bg-slate-800 hover:bg-slate-700">Annuler</button>
+        <button onclick="app.handleImport()" class="px-4 py-2 rounded-xl text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold">Valider et ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
