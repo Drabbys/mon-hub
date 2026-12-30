@@ -1,0 +1,16 @@
+{
+  "type": "perso",
+  "dossier": "orientation",
+  "id": "perso-cpge-mpsi",
+  "categorie": "Option",
+  "titre": "CPGE MPSI",
+  "voie": "Classe préparatoire scientifique (voie théorique)",
+  "ville": "Rouen / Yvelines",
+  "admission": "Dossier Parcoursup",
+  "statut_shn": "À vérifier",
+  "date": "2026-12-30",
+  "texte": "Option théorique exigeante : ouvre de grands concours, mais demande de vérifier la conciliation avec la charge vélo/SHN.",
+  "liens": [
+    { "label": "PrépaNet", "url": "https://www.prepas.org" }
+  ]
+}
