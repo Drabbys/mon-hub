@@ -1,0 +1,18 @@
+{
+  "type": "cours",
+  "id": "pc-chap-8",
+  "matiere": "Physique-Chimie",
+  "chapitre": "Chapitre 8 — Mouvement et interactions",
+  "date": "2026-12-30",
+  "fiche": {
+    "resume": "Dans un référentiel galiléen, la somme vectorielle des forces extérieures est égale à m·a. Le vecteur accélération est toujours dirigé vers l'intérieur de la trajectoire.",
+    "formules": ["∑F = m · a", "Ec = 1/2 · m · v²"]
+  },
+  "flashcards": [
+    { "q": "Condition d'application de la 2e loi de Newton ?", "a": "Le référentiel doit être galiléen." },
+    { "q": "Unité de l'énergie cinétique ?", "a": "Le Joule (J)." }
+  ],
+  "exercices": [
+    { "niveau": "base", "enonce": "Calculer Ec pour m = 70 kg et v = 10 m/s.", "corrige": "Ec = 0,5 × 70 × 10² = 3500 J." }
+  ]
+}
