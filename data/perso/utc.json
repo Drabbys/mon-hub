@@ -1,0 +1,16 @@
+{
+  "type": "perso",
+  "dossier": "orientation",
+  "id": "perso-utc",
+  "categorie": "Priorité",
+  "titre": "UTC Compiègne",
+  "voie": "Tronc commun (Ingénieur)",
+  "ville": "Compiègne",
+  "admission": "Dossier + entretien",
+  "statut_shn": "À vérifier",
+  "date": "2026-12-30",
+  "texte": "Modèle par UV très formateur pour la mécanique et l'ingénierie système. À vérifier côté aménagement sportif.",
+  "liens": [
+    { "label": "Site UTC", "url": "https://www.utc.fr" }
+  ]
+}
