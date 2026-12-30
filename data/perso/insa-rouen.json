@@ -1,0 +1,16 @@
+{
+  "type": "perso",
+  "dossier": "orientation",
+  "id": "perso-insa-rouen",
+  "categorie": "Priorité",
+  "titre": "INSA Rouen Normandie",
+  "voie": "Cycle préparatoire intégré (STPI)",
+  "ville": "Saint-Étienne-du-Rouvray",
+  "admission": "Dossier + entretien",
+  "statut_shn": "Oui",
+  "date": "2026-12-30",
+  "texte": "Vœu prioritaire. Très aligné avec la conception/optimisation mécanique et la proximité géographique. Dossier SHN à valoriser.",
+  "liens": [
+    { "label": "Site INSA Rouen", "url": "https://www.insa-rouen.fr" }
+  ]
+}
