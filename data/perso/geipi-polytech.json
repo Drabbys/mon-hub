@@ -1,0 +1,16 @@
+{
+  "type": "perso",
+  "dossier": "orientation",
+  "id": "perso-geipi-polytech",
+  "categorie": "Priorité",
+  "titre": "Concours Geipi Polytech",
+  "voie": "Formation d'ingénieur Bac +5",
+  "ville": "Polytech Sorbonne / Lille / Orléans",
+  "admission": "Concours Geipi Polytech",
+  "statut_shn": "À vérifier",
+  "date": "2026-12-30",
+  "texte": "1 vœu global avec sous-vœux. Bonne couverture publique selon les spécialités et la logistique.",
+  "liens": [
+    { "label": "Geipi Polytech", "url": "https://www.geipi-polytech.org" }
+  ]
+}
